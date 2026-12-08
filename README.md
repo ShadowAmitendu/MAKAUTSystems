@@ -1,32 +1,26 @@
-# React + TypeScript + Vite
+# MAKAUT Examination System — Revamped UI Sample
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+> **Disclaimer:** This project is a **sample revamped UI concept** and is **not the real or official** Maulana Abul Kalam Azad University of Technology (MAKAUT) website or examination system. All student profiles, roll numbers, results, admit cards, MAR records, and payments shown in this repository are placeholder demo data.
 
-Currently, two official plugins are available:
+## Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+A modern frontend redesign concept built with **React**, **TypeScript**, **Vite**, **Tailwind CSS**, and **shadcn/ui** (`@base-ui/react`), featuring:
 
-## React Compiler
+- Public examination home page with live-filtered notices and quick access to services
+- Multi-role sign-in flow and student workspace with collapsible icon sidebar and breadcrumbs
+- Revamped Results cards, Admit Card & Regular Enrollment sheets, MAR session reports, and Profile management
+- Theme color & background tint customization, accessibility preferences (text size, high contrast, reduced motion, readable spacing, focus outlines, underlined links), and persistent UI state
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Development
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+### Checks
+
+```bash
+npm run build
+npm run lint
+```
