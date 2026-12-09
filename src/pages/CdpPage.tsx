@@ -213,9 +213,23 @@ interface CdpPageProps {
 	theme: "light" | "dark";
 	onToggleTheme: () => void;
 	onBackHome: () => void;
+	onOpenStudentLogin: () => void;
+	onOpenPartnerLogin: () => void;
+	onOpenAdminLogin: () => void;
+	onOpenCourses: () => void;
+	onOpenExam: () => void;
 }
 
-export function CdpPage({ theme, onToggleTheme, onBackHome }: CdpPageProps) {
+export function CdpPage({
+	theme,
+	onToggleTheme,
+	onBackHome,
+	onOpenStudentLogin,
+	onOpenPartnerLogin,
+	onOpenAdminLogin,
+	onOpenCourses,
+	onOpenExam,
+}: CdpPageProps) {
 	const [query, setQuery] = useState("");
 	const [category, setCategory] = useState<NoticeCategory>("All");
 
@@ -310,12 +324,47 @@ export function CdpPage({ theme, onToggleTheme, onBackHome }: CdpPageProps) {
 					<div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
 						{QUICK_LINKS.map((item) => {
 							const Icon = item.icon;
+							const isStudentLogin = item.title === "Student Login";
+							const isPartnerLogin = item.title === "Institute Login";
+							const isAdminLogin = item.title === "Admin Login";
+							const isCourses = item.title === "Courses Offered";
+							const isExam = item.title === "Go to Exam";
+							const internalHref = isStudentLogin
+								? "/cdp/student-login"
+								: isPartnerLogin
+									? "/cdp/partner-login"
+									: isAdminLogin
+										? "/cdp/admin-login"
+										: isCourses
+											? "/cdp/courses"
+											: isExam
+												? "/cdp/exam"
+												: null;
 							return (
 								<a
 									key={item.title}
-									href={item.url}
-									target="_blank"
-									rel="noopener noreferrer"
+									href={internalHref ?? item.url}
+									{...(internalHref
+										? {
+												onClick: (e) => {
+													e.preventDefault();
+													if (isStudentLogin) {
+														onOpenStudentLogin();
+													} else if (isPartnerLogin) {
+														onOpenPartnerLogin();
+													} else if (isAdminLogin) {
+														onOpenAdminLogin();
+													} else if (isCourses) {
+														onOpenCourses();
+													} else {
+														onOpenExam();
+													}
+												},
+											}
+										: {
+												target: "_blank",
+												rel: "noopener noreferrer",
+											})}
 									className="group flex items-start gap-3 rounded-lg border bg-card p-3.5 transition-colors hover:border-primary/50 hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
 									<div className="flex size-9 shrink-0 items-center justify-center rounded-md border bg-muted/50 text-foreground transition-colors group-hover:border-primary/40 group-hover:text-primary">
 										<Icon className="size-4.5" aria-hidden />

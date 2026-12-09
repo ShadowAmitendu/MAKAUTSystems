@@ -64,7 +64,11 @@ import { BpharmNcahpSyllabusPage } from "@/pages/BpharmNcahpSyllabusPage";
 import { BtechNep2026SyllabusPage } from "@/pages/BtechNep2026SyllabusPage";
 import { BvocSyllabusPage } from "@/pages/BvocSyllabusPage";
 import { CcptrSyllabusPage } from "@/pages/CcptrSyllabusPage";
+import { CdpCoursesPage } from "@/pages/CdpCoursesPage";
+import { CdpExamPage } from "@/pages/CdpExamPage";
 import { CdpPage } from "@/pages/CdpPage";
+import { CdpPartnerLoginPage } from "@/pages/CdpPartnerLoginPage";
+import { CdpStudentLoginPage } from "@/pages/CdpStudentLoginPage";
 import { InhousePgSyllabusPage } from "@/pages/InhousePgSyllabusPage";
 import { InhouseUgSyllabusPage } from "@/pages/InhouseUgSyllabusPage";
 import { NonAicte4YrSyllabusPage } from "@/pages/NonAicte4YrSyllabusPage";
@@ -883,6 +887,11 @@ type AppRoute =
 	| "syllabus-inhouse-ug"
 	| "syllabus-inhouse-pg"
 	| "cdp"
+	| "cdp-student-login"
+	| "cdp-partner-login"
+	| "cdp-admin-login"
+	| "cdp-courses"
+	| "cdp-exam"
 	| "tnd"
 	| "routine";
 
@@ -923,6 +932,21 @@ function getRouteFromLocation(): AppRoute {
 	}
 	if (/^\/syllabus\/inhouse-ug\/?$/i.test(window.location.pathname)) {
 		return "syllabus-inhouse-ug";
+	}
+	if (/^\/cdp\/student-login\/?$/i.test(window.location.pathname)) {
+		return "cdp-student-login";
+	}
+	if (/^\/cdp\/partner-login\/?$/i.test(window.location.pathname)) {
+		return "cdp-partner-login";
+	}
+	if (/^\/cdp\/admin-login\/?$/i.test(window.location.pathname)) {
+		return "cdp-admin-login";
+	}
+	if (/^\/cdp\/courses\/?$/i.test(window.location.pathname)) {
+		return "cdp-courses";
+	}
+	if (/^\/cdp\/exam\/?$/i.test(window.location.pathname)) {
+		return "cdp-exam";
 	}
 	if (/^\/cdp\/?$/i.test(window.location.pathname)) {
 		return "cdp";
@@ -1128,7 +1152,17 @@ export default function MakautHome() {
 										? "Inhouse PG Syllabus"
 										: route === "syllabus-inhouse-ug"
 											? "Inhouse UG Syllabus"
-							: route === "cdp"
+							: route === "cdp-student-login"
+								? "CDP Student Login"
+								: route === "cdp-partner-login"
+									? "CDP Partner Login"
+									: route === "cdp-admin-login"
+										? "CDP Administrator Login"
+										: route === "cdp-courses"
+										? "CDP Courses Offered"
+										: route === "cdp-exam"
+											? "CDP Online Examination"
+											: route === "cdp"
 								? "Certificate, Diploma & PGD Courses"
 								: route === "tnd"
 									? "Transcript, Duplicate Grade Card & Verification"
@@ -1168,7 +1202,17 @@ export default function MakautHome() {
 											? "/syllabus/inhouse-pg"
 											: next === "syllabus-inhouse-ug"
 												? "/syllabus/inhouse-ug"
-								: next === "cdp"
+								: next === "cdp-student-login"
+									? "/cdp/student-login"
+									: next === "cdp-partner-login"
+										? "/cdp/partner-login"
+										: next === "cdp-admin-login"
+											? "/cdp/admin-login"
+											: next === "cdp-courses"
+											? "/cdp/courses"
+											: next === "cdp-exam"
+												? "/cdp/exam"
+												: next === "cdp"
 									? "/cdp"
 									: next === "tnd"
 										? "/tnd"
@@ -1336,11 +1380,52 @@ export default function MakautHome() {
 			onToggleTheme={toggleTheme}
 			onBackHome={() => navigateTo("home")}
 		/>
+	) : route === "cdp-exam" ? (
+		<CdpExamPage
+			theme={theme}
+			onToggleTheme={toggleTheme}
+			onBackHome={() => navigateTo("home")}
+			onBackCdp={() => navigateTo("cdp")}
+		/>
+	) : route === "cdp-courses" ? (
+		<CdpCoursesPage
+			theme={theme}
+			onToggleTheme={toggleTheme}
+			onBackHome={() => navigateTo("home")}
+			onBackCdp={() => navigateTo("cdp")}
+		/>
+	) : route === "cdp-admin-login" ? (
+		<CdpPartnerLoginPage
+			theme={theme}
+			onToggleTheme={toggleTheme}
+			onBackHome={() => navigateTo("home")}
+			onBackCdp={() => navigateTo("cdp")}
+			mode="admin"
+		/>
+	) : route === "cdp-partner-login" ? (
+		<CdpPartnerLoginPage
+			theme={theme}
+			onToggleTheme={toggleTheme}
+			onBackHome={() => navigateTo("home")}
+			onBackCdp={() => navigateTo("cdp")}
+		/>
+	) : route === "cdp-student-login" ? (
+		<CdpStudentLoginPage
+			theme={theme}
+			onToggleTheme={toggleTheme}
+			onBackHome={() => navigateTo("home")}
+			onBackCdp={() => navigateTo("cdp")}
+		/>
 	) : route === "cdp" ? (
 		<CdpPage
 			theme={theme}
 			onToggleTheme={toggleTheme}
 			onBackHome={() => navigateTo("home")}
+			onOpenStudentLogin={() => navigateTo("cdp-student-login")}
+			onOpenPartnerLogin={() => navigateTo("cdp-partner-login")}
+			onOpenAdminLogin={() => navigateTo("cdp-admin-login")}
+			onOpenCourses={() => navigateTo("cdp-courses")}
+			onOpenExam={() => navigateTo("cdp-exam")}
 		/>
 	) : route === "signin" ? (
 		<SignInPage
