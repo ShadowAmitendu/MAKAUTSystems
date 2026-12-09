@@ -1,0 +1,236 @@
+const BASE = "https://makautexam.net/aicte_details/";
+
+export interface BvocProgram {
+	id: string;
+	slNo: number;
+	name: string;
+	code: string;
+	session: string;
+	affiliation: "UGC" | "AICTE";
+	structureUrl?: string;
+	semesters: (string | null)[]; // Sem 1 .. Sem 4 (5 & 6 are empty in all rows)
+	allSemUrl?: string;
+	lastUpdate: string;
+}
+
+export function toBvocPdfUrl(path: string): string {
+	return path.startsWith("http") ? path : `${BASE}${path}`;
+}
+
+export const BVOC_PROGRAMS: BvocProgram[] = [
+	{
+		id: "823-2018",
+		slNo: 1,
+		name: "B.Voc in Hardware & Networking",
+		code: "823",
+		session: "2018-2019",
+		affiliation: "UGC",
+		semesters: [null, null, null, null],
+		allSemUrl: "Syllabus/BVOC/Allsem(Hardware_&_Networking-UGC).pdf",
+		lastUpdate: "16.11.2019",
+	},
+	{
+		id: "823-2024",
+		slNo: 1,
+		name: "B.Voc in Hardware & Networking",
+		code: "823",
+		session: "2024-2025",
+		affiliation: "UGC",
+		structureUrl: "CourseStructure/BVOC/curriculumBVocHN24.pdf",
+		semesters: [
+			"Syllabus/BVOC/HNET/sem1224.pdf",
+			"Syllabus/BVOC/HNET/sem1224.pdf",
+			"Syllabus/BVOC/HNET/sem3424.pdf",
+			"Syllabus/BVOC/HNET/sem3424.pdf",
+		],
+		lastUpdate: "09.10.2025",
+	},
+	{
+		id: "811-2018",
+		slNo: 2,
+		name: "B.Voc in Electronic Manufacturing Services",
+		code: "811",
+		session: "2018-2019",
+		affiliation: "UGC",
+		semesters: [null, null, null, null],
+		allSemUrl:
+			"Syllabus/BVOC/Allsem(Electronic_Manufacturing_Services-UGC).pdf",
+		lastUpdate: "16.11.2019",
+	},
+	{
+		id: "811-2024",
+		slNo: 2,
+		name: "B.Voc in Electronic Manufacturing Services",
+		code: "811",
+		session: "2024-2025",
+		affiliation: "UGC",
+		structureUrl: "CourseStructure/BVOC/curriculumBVocEMS24.pdf",
+		semesters: [
+			"Syllabus/BVOC/EMS/sem1224.pdf",
+			"Syllabus/BVOC/EMS/sem1224.pdf",
+			"Syllabus/BVOC/EMS/sem3424.pdf",
+			"Syllabus/BVOC/EMS/sem3424.pdf",
+		],
+		lastUpdate: "09.10.2025",
+	},
+	{
+		id: "822-2018",
+		slNo: 3,
+		name: "B.Voc in Automobile Servicing Technology",
+		code: "822",
+		session: "2018-2019",
+		affiliation: "UGC",
+		semesters: [null, null, null, null],
+		allSemUrl:
+			"Syllabus/BVOC/Allsem(Automobile_Servicing_Technology-UGC).pdf",
+		lastUpdate: "16.11.2019",
+	},
+	{
+		id: "822-2024",
+		slNo: 3,
+		name: "B.Voc in Automobile Servicing Technology",
+		code: "822",
+		session: "2024-2025",
+		affiliation: "UGC",
+		structureUrl: "CourseStructure/BVOC/curriculumBVocAST24.pdf",
+		semesters: [
+			"Syllabus/BVOC/AST/sem1224.pdf",
+			"Syllabus/BVOC/AST/sem1224.pdf",
+			"Syllabus/BVOC/AST/sem3424.pdf",
+			"Syllabus/BVOC/AST/sem3424.pdf",
+		],
+		lastUpdate: "09.10.2025",
+	},
+	{
+		id: "830-2018",
+		slNo: 4,
+		name: "B.Voc in Fashion Design",
+		code: "830",
+		session: "2018-2019",
+		affiliation: "UGC",
+		semesters: [null, null, null, null],
+		allSemUrl: "Syllabus/BVOC/Allsem(B.Voc_in_FASHION%20DESIGN-UGC).pdf",
+		lastUpdate: "16.11.2019",
+	},
+	{
+		id: "821-2018",
+		slNo: 5,
+		name: "B.Voc in Banking, Financial Services and Insurance",
+		code: "821",
+		session: "2018-2019",
+		affiliation: "UGC",
+		semesters: [null, null, null, null],
+		allSemUrl: "Syllabus/BVOC/Allsem(BFSI-UGC).pdf",
+		lastUpdate: "16.11.2019",
+	},
+	{
+		id: "809-2018",
+		slNo: 6,
+		name: "B.Voc in Banking, Financial Services and Insurance",
+		code: "809",
+		session: "2018-2019",
+		affiliation: "AICTE",
+		semesters: [null, null, null, null],
+		allSemUrl: "Syllabus/BVOC/Allsem(BFSI-AICTE).pdf",
+		lastUpdate: "16.11.2019",
+	},
+	{
+		id: "806-2018",
+		slNo: 7,
+		name: "B.Voc in Medical Image Technology",
+		code: "806",
+		session: "2018-2019",
+		affiliation: "AICTE",
+		semesters: [null, null, null, null],
+		allSemUrl: "Syllabus/BVOC/Allsem(MIT-AICTE).pdf",
+		lastUpdate: "16.11.2019",
+	},
+	{
+		id: "815-2018",
+		slNo: 8,
+		name: "B.Voc in Beauty & Aesthetics",
+		code: "815",
+		session: "2018-2019",
+		affiliation: "UGC",
+		semesters: [null, null, null, null],
+		allSemUrl: "Syllabus/BVOC/Allsem(Beauty_&_Aesthetics-UGC).pdf",
+		lastUpdate: "16.11.2019",
+	},
+	{
+		id: "819-2018",
+		slNo: 9,
+		name: "B.Voc in Interior Design",
+		code: "819",
+		session: "2018-2019",
+		affiliation: "UGC",
+		semesters: [null, null, null, null],
+		allSemUrl: "Syllabus/BVOC/Allsem(Interior_Design-UGC).pdf",
+		lastUpdate: "16.11.2019",
+	},
+	{
+		id: "819-2024",
+		slNo: 9,
+		name: "B.Voc in Interior Design",
+		code: "819",
+		session: "2024-2025",
+		affiliation: "UGC",
+		structureUrl: "CourseStructure/BVOC/curriculumBVocInteriorDesign24.pdf",
+		semesters: [
+			"Syllabus/BVOC/INTDES/sem1224.pdf",
+			"Syllabus/BVOC/INTDES/sem1224.pdf",
+			"Syllabus/BVOC/INTDES/sem3424.pdf",
+			"Syllabus/BVOC/INTDES/sem3424.pdf",
+		],
+		lastUpdate: "09.10.2025",
+	},
+	{
+		id: "820-2018",
+		slNo: 10,
+		name: "B.Voc in Medical Lab Technology",
+		code: "820",
+		session: "2018-2019",
+		affiliation: "UGC",
+		semesters: [null, null, null, null],
+		allSemUrl: "Syllabus/BVOC/Allsem(Medical_Lab_Technology-UGC).pdf",
+		lastUpdate: "16.11.2019",
+	},
+	{
+		id: "820-2024",
+		slNo: 10,
+		name: "B.Voc in Medical Lab Technology",
+		code: "820",
+		session: "2024-2025",
+		affiliation: "UGC",
+		structureUrl: "CourseStructure/BVOC/curriculumBVocMLT24.pdf",
+		semesters: [
+			"Syllabus/BVOC/MLT/sem1224.pdf",
+			"Syllabus/BVOC/MLT/sem1224.pdf",
+			"Syllabus/BVOC/MLT/sem3424.pdf",
+			"Syllabus/BVOC/MLT/sem3424.pdf",
+		],
+		lastUpdate: "09.10.2025",
+	},
+	{
+		id: "810-2019",
+		slNo: 11,
+		name: "B.Voc in Tourism and Hospitality",
+		code: "810",
+		session: "2019-2020",
+		affiliation: "UGC",
+		semesters: [null, null, null, null],
+		allSemUrl: "Syllabus/BVOC/Allsem(BVOC-TT).pdf",
+		lastUpdate: "09.11.2020",
+	},
+	{
+		id: "831-2020",
+		slNo: 12,
+		name: "B.Voc in Artificial Intelligence and Robotics",
+		code: "831",
+		session: "2020-2021",
+		affiliation: "AICTE",
+		semesters: [null, null, null, null],
+		allSemUrl:
+			"Syllabus/BVOC/AllSem(Artificial_Intelligence_and_Robotics-AICTE).pdf",
+		lastUpdate: "23.08.2021",
+	},
+];

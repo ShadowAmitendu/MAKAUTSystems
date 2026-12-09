@@ -102,7 +102,7 @@ export function SignInPage({
 				subtitle="Smart Examination System"
 			/>
 
-			<main className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center gap-10 px-4 py-8 sm:px-6">
+			<main className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center gap-10 px-4 py-8 sm:px-6">
 				<div className="mx-auto w-full max-w-md">
 					<Card size="sm" className="[--card-spacing:--spacing(6)]">
 						<CardContent className="space-y-5">
@@ -242,7 +242,7 @@ export function SignInPage({
 			</main>
 
 			<footer className="border-t bg-muted/20">
-				<div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-4 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
+				<div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
 					<div>
 						<p className="font-semibold text-foreground/90">
 							MAKAUT Examination System

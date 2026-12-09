@@ -58,7 +58,22 @@ import {
 	IconX,
 } from "@tabler/icons-react";
 import { PortalHeader } from "@/components/PortalHeader";
-import { SignInPage } from "@/PortalLogin";
+import { AictePgSyllabusPage } from "@/pages/AictePgSyllabusPage";
+import { AicteUgSyllabusPage } from "@/pages/AicteUgSyllabusPage";
+import { BpharmNcahpSyllabusPage } from "@/pages/BpharmNcahpSyllabusPage";
+import { BtechNep2026SyllabusPage } from "@/pages/BtechNep2026SyllabusPage";
+import { BvocSyllabusPage } from "@/pages/BvocSyllabusPage";
+import { CcptrSyllabusPage } from "@/pages/CcptrSyllabusPage";
+import { CdpPage } from "@/pages/CdpPage";
+import { InhousePgSyllabusPage } from "@/pages/InhousePgSyllabusPage";
+import { InhouseUgSyllabusPage } from "@/pages/InhouseUgSyllabusPage";
+import { NonAicte4YrSyllabusPage } from "@/pages/NonAicte4YrSyllabusPage";
+import { NonAictePgSyllabusPage } from "@/pages/NonAictePgSyllabusPage";
+import { NonAicteUgSyllabusPage } from "@/pages/NonAicteUgSyllabusPage";
+import { SignInPage } from "@/pages/PortalLogin";
+import { RoutinePage } from "@/pages/RoutinePage";
+import { SyllabusPage } from "@/pages/SyllabusPage";
+import { TndPage } from "@/pages/TndPage";
 import { StudentDashboard } from "@/roles/student";
 
 /* ---------- Types ---------- */
@@ -80,6 +95,7 @@ interface Service {
 	cta: string;
 	href: string;
 	icon: TablerIcon;
+	tint: string;
 	external?: boolean;
 	featured?: boolean;
 }
@@ -130,6 +146,15 @@ const NOTICE_DOT_STYLES: Record<NoticeType, string> = {
 	Application: "bg-emerald-500 dark:bg-emerald-400",
 };
 
+const NOTICE_ROW_TINTS: Record<NoticeType, string> = {
+	Announcement:
+		"bg-sky-500/[0.04] hover:bg-sky-500/[0.09] focus-visible:bg-sky-500/[0.09] dark:bg-sky-400/[0.05] dark:hover:bg-sky-400/[0.11] dark:focus-visible:bg-sky-400/[0.11]",
+	Letter:
+		"bg-amber-500/[0.04] hover:bg-amber-500/[0.09] focus-visible:bg-amber-500/[0.09] dark:bg-amber-400/[0.05] dark:hover:bg-amber-400/[0.11] dark:focus-visible:bg-amber-400/[0.11]",
+	Application:
+		"bg-emerald-500/[0.04] hover:bg-emerald-500/[0.09] focus-visible:bg-emerald-500/[0.09] dark:bg-emerald-400/[0.05] dark:hover:bg-emerald-400/[0.11] dark:focus-visible:bg-emerald-400/[0.11]",
+};
+
 const PORTAL_SERVICE: Service = {
 	title: "Member's Area",
 	description:
@@ -137,6 +162,7 @@ const PORTAL_SERVICE: Service = {
 	cta: "Sign in",
 	href: "/signin",
 	icon: IconLogin,
+	tint: "bg-sky-500/[0.06] dark:bg-sky-400/[0.08]",
 	featured: true,
 };
 
@@ -145,41 +171,42 @@ const SERVICES: Service[] = [
 		title: "Examination Routine",
 		description: "Check upcoming examination dates, shifts, and timings.",
 		cta: "View routine",
-		href: "http://makautexam.net/routine.html",
+		href: "/routine",
 		icon: IconCalendar,
-		external: true,
+		tint: "bg-amber-500/[0.06] dark:bg-amber-400/[0.08]",
 	},
 	{
 		title: "New Syllabus",
 		description: "Browse the latest curriculum and syllabus by course.",
 		cta: "Open syllabus",
-		href: "new_syllabus.html",
+		href: "/syllabus",
 		icon: IconBook,
+		tint: "bg-emerald-500/[0.06] dark:bg-emerald-400/[0.08]",
 	},
 	{
 		title: "Transcript / Duplicate Grade Card",
 		description: "Apply online for an official transcript or duplicate grade card.",
 		cta: "Apply now",
-		href: "http://makautwb.in.net/tnd/",
+		href: "/tnd",
 		icon: IconScript,
-		external: true,
+		tint: "bg-violet-500/[0.06] dark:bg-violet-400/[0.08]",
 	},
 	{
 		title: "Verification of Academic Credentials",
 		description: "Submit a request to verify academic records and certificates.",
 		cta: "Apply now",
-		href: "http://makautwb.in.net/tnd/inputs/comlogin.aspx#!",
+		href: "/tnd",
 		icon: IconRosetteDiscountCheck,
-		external: true,
+		tint: "bg-teal-500/[0.06] dark:bg-teal-400/[0.08]",
 	},
 	{
 		title: "Certificate / Diploma / PGD Courses",
 		description:
 			"Explore short-term, diploma, and postgraduate diploma programmes.",
 		cta: "Explore courses",
-		href: "http://makautwb.in.net/cdp/",
+		href: "/cdp",
 		icon: IconAward,
-		external: true,
+		tint: "bg-rose-500/[0.06] dark:bg-rose-400/[0.08]",
 	},
 ];
 
@@ -403,7 +430,7 @@ function ServiceCard({
 	return (
 		<Card
 			size="sm"
-			className="h-full justify-between gap-2 transition-colors hover:ring-primary/40 [--card-spacing:--spacing(4)]">
+			className={`h-full justify-between gap-2 transition-colors hover:ring-primary/40 [--card-spacing:--spacing(4)] ${s.tint}`}>
 				<CardHeader>
 					<div className="flex items-start justify-between gap-3.5">
 						<div className="min-w-0 flex-1 space-y-1.5">
@@ -468,7 +495,7 @@ function NoticeRow({
 				href={notice.url}
 				target="_blank"
 				rel="noopener noreferrer"
-				className="group flex min-h-12 flex-col justify-center gap-2 px-4 py-3.5 text-start text-sm/relaxed transition-colors hover:bg-muted/60 focus-visible:bg-muted/60 focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none sm:flex-row sm:items-center sm:gap-4 sm:px-5">
+				className={`group flex min-h-12 flex-col justify-center gap-2 px-4 py-3.5 text-start text-sm/relaxed transition-colors focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none sm:flex-row sm:items-center sm:gap-4 sm:px-5 ${NOTICE_ROW_TINTS[notice.type]}`}>
 				<span className="flex min-w-0 flex-1 items-start gap-2.5 sm:items-center">
 					<IconFileText
 						className="mt-0.5 size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary sm:mt-0"
@@ -839,12 +866,75 @@ function PortalLoader() {
 
 /* ---------- Page ---------- */
 
-type AppRoute = "home" | "signin" | "student-dashboard";
+type AppRoute =
+	| "home"
+	| "signin"
+	| "student-dashboard"
+	| "syllabus"
+	| "syllabus-non-aicte-4yr"
+	| "syllabus-non-aicte-ug"
+	| "syllabus-non-aicte-pg"
+	| "syllabus-aicte-ug"
+	| "syllabus-aicte-pg"
+	| "syllabus-bpharm-ncahp"
+	| "syllabus-btech-nep"
+	| "syllabus-bvoc"
+	| "syllabus-ccptr"
+	| "syllabus-inhouse-ug"
+	| "syllabus-inhouse-pg"
+	| "cdp"
+	| "tnd"
+	| "routine";
 
 function getRouteFromLocation(): AppRoute {
 	if (typeof window === "undefined") return "home";
 	if (/^\/(student|dashboard)(\/.*)?$/i.test(window.location.pathname)) {
 		return "student-dashboard";
+	}
+	if (/^\/syllabus\/non-aicte-4yr\/?$/i.test(window.location.pathname)) {
+		return "syllabus-non-aicte-4yr";
+	}
+	if (/^\/syllabus\/non-aicte-ug\/?$/i.test(window.location.pathname)) {
+		return "syllabus-non-aicte-ug";
+	}
+	if (/^\/syllabus\/non-aicte-pg\/?$/i.test(window.location.pathname)) {
+		return "syllabus-non-aicte-pg";
+	}
+	if (/^\/syllabus\/aicte-ug\/?$/i.test(window.location.pathname)) {
+		return "syllabus-aicte-ug";
+	}
+	if (/^\/syllabus\/aicte-pg\/?$/i.test(window.location.pathname)) {
+		return "syllabus-aicte-pg";
+	}
+	if (/^\/syllabus\/bpharm-ncahp-2026\/?$/i.test(window.location.pathname)) {
+		return "syllabus-bpharm-ncahp";
+	}
+	if (/^\/syllabus\/btech-nep-2026\/?$/i.test(window.location.pathname)) {
+		return "syllabus-btech-nep";
+	}
+	if (/^\/syllabus\/bvoc\/?$/i.test(window.location.pathname)) {
+		return "syllabus-bvoc";
+	}
+	if (/^\/syllabus\/ccptr\/?$/i.test(window.location.pathname)) {
+		return "syllabus-ccptr";
+	}
+	if (/^\/syllabus\/inhouse-pg\/?$/i.test(window.location.pathname)) {
+		return "syllabus-inhouse-pg";
+	}
+	if (/^\/syllabus\/inhouse-ug\/?$/i.test(window.location.pathname)) {
+		return "syllabus-inhouse-ug";
+	}
+	if (/^\/cdp\/?$/i.test(window.location.pathname)) {
+		return "cdp";
+	}
+	if (/^\/tnd\/?$/i.test(window.location.pathname)) {
+		return "tnd";
+	}
+	if (/^\/(routine|routine\.html)\/?$/i.test(window.location.pathname)) {
+		return "routine";
+	}
+	if (/^\/(syllabus|new_syllabus\.html)\/?$/i.test(window.location.pathname)) {
+		return "syllabus";
 	}
 	if (
 		/^\/(signin|login|portal)\/?$/i.test(window.location.pathname) ||
@@ -1013,7 +1103,40 @@ export default function MakautHome() {
 
 	useEffect(() => {
 		if (route === "student-dashboard") return;
-		const pageName = route === "signin" ? "Sign In" : "Examination System";
+		const pageName =
+			route === "signin"
+				? "Sign In"
+				: route === "syllabus-non-aicte-4yr"
+					? "4-Year UG Syllabus (Non-AICTE)"
+					: route === "syllabus-non-aicte-ug"
+						? "Non-AICTE UG Syllabus"
+						: route === "syllabus-non-aicte-pg"
+							? "Non-AICTE PG Syllabus"
+						: route === "syllabus-aicte-ug"
+							? "AICTE UG Syllabus"
+							: route === "syllabus-aicte-pg"
+								? "AICTE PG Syllabus"
+					: route === "syllabus-bpharm-ncahp"
+						? "B.Pharm & NCAHP Syllabus"
+						: route === "syllabus-btech-nep"
+							? "B.Tech (1st Year) NEP 2020 Syllabus"
+							: route === "syllabus-bvoc"
+								? "B.Voc Syllabus"
+								: route === "syllabus-ccptr"
+									? "CCPTR Syllabus"
+									: route === "syllabus-inhouse-pg"
+										? "Inhouse PG Syllabus"
+										: route === "syllabus-inhouse-ug"
+											? "Inhouse UG Syllabus"
+							: route === "cdp"
+								? "Certificate, Diploma & PGD Courses"
+								: route === "tnd"
+									? "Transcript, Duplicate Grade Card & Verification"
+									: route === "routine"
+										? "Examination Routine"
+										: route === "syllabus"
+									? "New Syllabus"
+									: "Examination System";
 		document.title = `${pageName} — Maulana Abul Kalam Azad University of Technology, West Bengal`;
 	}, [route]);
 
@@ -1023,7 +1146,37 @@ export default function MakautHome() {
 				? "/signin"
 				: next === "student-dashboard"
 					? "/student"
-					: "/";
+					: next === "syllabus-non-aicte-4yr"
+						? "/syllabus/non-aicte-4yr"
+						: next === "syllabus-non-aicte-ug"
+							? "/syllabus/non-aicte-ug"
+							: next === "syllabus-non-aicte-pg"
+								? "/syllabus/non-aicte-pg"
+							: next === "syllabus-aicte-ug"
+								? "/syllabus/aicte-ug"
+								: next === "syllabus-aicte-pg"
+									? "/syllabus/aicte-pg"
+						: next === "syllabus-bpharm-ncahp"
+							? "/syllabus/bpharm-ncahp-2026"
+							: next === "syllabus-btech-nep"
+								? "/syllabus/btech-nep-2026"
+								: next === "syllabus-bvoc"
+									? "/syllabus/bvoc"
+									: next === "syllabus-ccptr"
+										? "/syllabus/ccptr"
+										: next === "syllabus-inhouse-pg"
+											? "/syllabus/inhouse-pg"
+											: next === "syllabus-inhouse-ug"
+												? "/syllabus/inhouse-ug"
+								: next === "cdp"
+									? "/cdp"
+									: next === "tnd"
+										? "/tnd"
+										: next === "routine"
+											? "/routine"
+											: next === "syllabus"
+										? "/syllabus"
+										: "/";
 		if (
 			window.location.pathname !== targetPath ||
 			window.location.hash !== ""
@@ -1040,7 +1193,17 @@ export default function MakautHome() {
 					key={s.title}
 					s={s}
 					onNavigate={
-						s.href === "/signin" ? () => navigateTo("signin") : undefined
+						s.href === "/signin"
+							? () => navigateTo("signin")
+							: s.href === "/syllabus"
+								? () => navigateTo("syllabus")
+								: s.href === "/cdp"
+									? () => navigateTo("cdp")
+									: s.href === "/tnd"
+										? () => navigateTo("tnd")
+										: s.href === "/routine"
+											? () => navigateTo("routine")
+											: undefined
 					}
 				/>
 			))}
@@ -1066,6 +1229,118 @@ export default function MakautHome() {
 			theme={theme}
 			onToggleTheme={toggleTheme}
 			onSignOut={() => navigateTo("signin")}
+		/>
+	) : route === "syllabus-inhouse-ug" ? (
+		<InhouseUgSyllabusPage
+			theme={theme}
+			onToggleTheme={toggleTheme}
+			onBackHome={() => navigateTo("home")}
+			onBackSyllabus={() => navigateTo("syllabus")}
+		/>
+	) : route === "syllabus-inhouse-pg" ? (
+		<InhousePgSyllabusPage
+			theme={theme}
+			onToggleTheme={toggleTheme}
+			onBackHome={() => navigateTo("home")}
+			onBackSyllabus={() => navigateTo("syllabus")}
+		/>
+	) : route === "syllabus-ccptr" ? (
+		<CcptrSyllabusPage
+			theme={theme}
+			onToggleTheme={toggleTheme}
+			onBackHome={() => navigateTo("home")}
+			onBackSyllabus={() => navigateTo("syllabus")}
+		/>
+	) : route === "syllabus-bvoc" ? (
+		<BvocSyllabusPage
+			theme={theme}
+			onToggleTheme={toggleTheme}
+			onBackHome={() => navigateTo("home")}
+			onBackSyllabus={() => navigateTo("syllabus")}
+		/>
+	) : route === "syllabus-btech-nep" ? (
+		<BtechNep2026SyllabusPage
+			theme={theme}
+			onToggleTheme={toggleTheme}
+			onBackHome={() => navigateTo("home")}
+			onBackSyllabus={() => navigateTo("syllabus")}
+		/>
+	) : route === "syllabus-bpharm-ncahp" ? (
+		<BpharmNcahpSyllabusPage
+			theme={theme}
+			onToggleTheme={toggleTheme}
+			onBackHome={() => navigateTo("home")}
+			onBackSyllabus={() => navigateTo("syllabus")}
+		/>
+	) : route === "syllabus-aicte-pg" ? (
+		<AictePgSyllabusPage
+			theme={theme}
+			onToggleTheme={toggleTheme}
+			onBackHome={() => navigateTo("home")}
+			onBackSyllabus={() => navigateTo("syllabus")}
+		/>
+	) : route === "syllabus-aicte-ug" ? (
+		<AicteUgSyllabusPage
+			theme={theme}
+			onToggleTheme={toggleTheme}
+			onBackHome={() => navigateTo("home")}
+			onBackSyllabus={() => navigateTo("syllabus")}
+		/>
+	) : route === "syllabus-non-aicte-pg" ? (
+		<NonAictePgSyllabusPage
+			theme={theme}
+			onToggleTheme={toggleTheme}
+			onBackHome={() => navigateTo("home")}
+			onBackSyllabus={() => navigateTo("syllabus")}
+		/>
+	) : route === "syllabus-non-aicte-ug" ? (
+		<NonAicteUgSyllabusPage
+			theme={theme}
+			onToggleTheme={toggleTheme}
+			onBackHome={() => navigateTo("home")}
+			onBackSyllabus={() => navigateTo("syllabus")}
+		/>
+	) : route === "syllabus-non-aicte-4yr" ? (
+		<NonAicte4YrSyllabusPage
+			theme={theme}
+			onToggleTheme={toggleTheme}
+			onBackHome={() => navigateTo("home")}
+			onBackSyllabus={() => navigateTo("syllabus")}
+		/>
+	) : route === "syllabus" ? (
+		<SyllabusPage
+			theme={theme}
+			onToggleTheme={toggleTheme}
+			onBackHome={() => navigateTo("home")}
+			onOpenNonAicte4Yr={() => navigateTo("syllabus-non-aicte-4yr")}
+			onOpenNonAicteUg={() => navigateTo("syllabus-non-aicte-ug")}
+			onOpenNonAictePg={() => navigateTo("syllabus-non-aicte-pg")}
+			onOpenAicteUg={() => navigateTo("syllabus-aicte-ug")}
+			onOpenAictePg={() => navigateTo("syllabus-aicte-pg")}
+			onOpenBpharmNcahp={() => navigateTo("syllabus-bpharm-ncahp")}
+			onOpenBtechNep2026={() => navigateTo("syllabus-btech-nep")}
+			onOpenBvoc={() => navigateTo("syllabus-bvoc")}
+			onOpenCcptr={() => navigateTo("syllabus-ccptr")}
+			onOpenInhouseUg={() => navigateTo("syllabus-inhouse-ug")}
+			onOpenInhousePg={() => navigateTo("syllabus-inhouse-pg")}
+		/>
+	) : route === "routine" ? (
+		<RoutinePage
+			theme={theme}
+			onToggleTheme={toggleTheme}
+			onBackHome={() => navigateTo("home")}
+		/>
+	) : route === "tnd" ? (
+		<TndPage
+			theme={theme}
+			onToggleTheme={toggleTheme}
+			onBackHome={() => navigateTo("home")}
+		/>
+	) : route === "cdp" ? (
+		<CdpPage
+			theme={theme}
+			onToggleTheme={toggleTheme}
+			onBackHome={() => navigateTo("home")}
 		/>
 	) : route === "signin" ? (
 		<SignInPage
